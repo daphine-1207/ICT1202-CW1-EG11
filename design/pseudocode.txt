@@ -52,3 +52,82 @@ Every rate and limit is stored as a named constant
 | categoryName   | string | Name of the category, printed on the slip            |
 +----------------+--------+------------------------------------------------------+
 
+5. Pseudocode
+-------------
+
+PROGRAM MobileMoneyBillPayment
+
+CONSTANTS
+    PROGRAM_NAME     = "Mobile Money Bill Payment Calculator"
+    BUSINESS_NAME    = "Sente Point Agency"
+    GROUP_NUMBER     = "E-G11"
+    WATER_FEE        = 500
+    POWER_FEE        = 500
+    TV_FEE           = 800
+    SCHOOL_FEES_FEE  = 1000
+    HANDLING_FEE = 1
+    MAX_FEE          = 5000
+    MIN_BILL         = 1000
+    MAX_BILL         = 5000000
+
+VARIABLES
+    INTEGER category, billAmount
+    INTEGER fixedFee, handlingCharge, feeBeforeCap, feeCharged, totalToPay
+    STRING  categoryName
+
+BEGIN
+    // ---- Get and check the biller category ----
+    DISPLAY "MOBILE MONEY BILL PAYMENT"
+    DISPLAY "1 = Water, 2 = Power, 3 = TV, 4 = School fees"
+    DISPLAY "Enter biller category: "
+    INPUT category
+
+    IF category < 1 OR category > 4 THEN
+        DISPLAY "Rejected: Biller category must be 1, 2, 3 or 4.
+                 You entered ", category
+        STOP
+    END IF
+
+    // ----  Get and check the bill amount ----
+    DISPLAY "Enter bill amount (UGX): "
+    INPUT billAmount
+
+    IF billAmount < MIN_BILL OR billAmount > MAX_BILL THEN
+        DISPLAY "Rejected: Bill amount must be a whole number from
+                 1,000 to 5,000,000 UGX. You entered ", billAmount
+        STOP
+    END IF
+
+    // ----  Choose the fixed fee for the category ----
+    CASE category OF
+        1: fixedFee = WATER_FEE        ; categoryName = "Water"
+        2: fixedFee = POWER_FEE        ; categoryName = "Power"
+        3: fixedFee = TV_FEE           ; categoryName = "TV"
+        4: fixedFee = SCHOOL_FEES_FEE  ; categoryName = "School fees"
+    END CASE
+
+    // ----  Calculate the fee ----
+    handlingCharge = billAmount * HANDLING_FEE / 100
+    feeBeforeCap   = fixedFee + handlingCharge
+
+    // ----  Apply the cap ----
+    IF feeBeforeCap > MAX_FEE THEN
+        feeCharged = MAX_FEE
+    ELSE
+        feeCharged = feeBeforeCap
+    END IF
+
+    // ----  Total ----
+    totalToPay = billAmount + feeCharged
+
+    // ---- Print the slip ----
+    DISPLAY "------ PAYMENT SLIP ------"
+    DISPLAY "Biller category    : ", categoryName
+    DISPLAY "Bill amount (UGX)  : ", billAmount
+    DISPLAY "Fixed fee          : ", fixedFee
+    DISPLAY "Handling charge 1% : ", handlingCharge
+    DISPLAY "Fee before cap     : ", feeBeforeCap
+    DISPLAY "Fee charged        : ", feeCharged
+    DISPLAY "Total to pay       : ", totalToPay
+    DISPLAY "--------------------------"
+END
