@@ -1,0 +1,47 @@
+INPUT-PROCESS-OUTPUT TABLE AND RULES
+
+INPUT
+Biller category (code 1 to 4 i.e 1 = water, 2 = power, 3 = TV, 4 = school fees)
+Bill amount (UGX)	
+
+PROCESS	
+1. Read the biller category and check that it is 1, 2, 3 or 4.
+2. Read the bill amount and check that it is from 1,000 to 5,000,000.
+3. Choose the fixed fee for the category.
+4. Handling charge = bill amount × 1 / 100
+5. Fee before cap = fixed fee + handling charge
+6. If fee before cap is more than 5,000, fee charged = 5,000; ELSE fee charged = fee before cap.
+7. Total to pay = bill amount + fee charged	
+
+OUTPUT
+Slip showing:
+Biller category
+Bill amount
+Fixed fee
+Handling charge (1%)
+Fee before cap
+Fee charged
+Total to pay
+Error message naming the wrong input and no slip
+
+LIST OF RULES.
+
+INPUT RULES
+1.The program asks for the biller category first and the bill amount second.
+2.The biller category must be 1, 2, 3 or 4. Any other value is rejected with a message naming the biller category.
+3.The bill amount must be a whole number from UGX 1,000 to UGX 5,000,000, including both limits. Any other value is rejected with a message naming the bill amount.
+4.Letters, symbols and decimals are impossible input. After a rejection the program ends without calculating and prints no slip.
+
+CALCULATION RULES
+5.The fixed fee depends only on the biller category: water UGX 500, power UGX 500, TV UGX 800 and school fees UGX 1,000.
+6.The handling charge is 1% of the bill amount.
+7.The fee before cap is the fixed fee plus the handling charge.
+8.The fee charged is never more than UGX 5,000. A fee of exactly 5,000 is not reduced; a fee above 5,000 is reduced to 5,000.
+9.The total to pay is the bill amount plus the fee charged. The cap applies to the fee only, not to the bill or the total.
+10.All money is in whole shillings and stored as int. Our assumption: any fraction of a shilling in the handling charge is dropped (for example, 1% of 1,050 is taken as 10). The test-data sheet does not test this case.
+
+OUTPUT RULES
+11.When it starts, the program shows its name, the client’s business name and the group number.
+12.Each value has a clear prompt.
+13.The slip shows every item in the Output column of the IPO table, with labels and amounts lined up and money marked as UGX.
+
