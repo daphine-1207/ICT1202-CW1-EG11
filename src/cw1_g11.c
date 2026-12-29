@@ -50,3 +50,23 @@ int main(void)
                "You entered %d. No slip or total is printed.\n", category);
         return 1;
     }
+    
+
+    /* Input bill amount */
+        printf("Enter bill amount (UGX, no commas): ");
+
+    if (scanf("%8d%c", &billAmount, &nextChar) != 2 || nextChar != '\n')
+    {
+        printf("Rejected: Bill amount must be a whole number of up to 8 digits, "
+               "without commas. No slip or total is printed.\n");
+        return 1;
+    }
+
+    if (billAmount < MIN_BILL || billAmount > MAX_BILL)
+    {
+        printf("Rejected: Bill amount must be from %d to %d UGX. "
+               "You entered %d. No slip or total is printed.\n",
+               MIN_BILL, MAX_BILL, billAmount);
+        return 1;
+    }
+
