@@ -1,0 +1,54 @@
+Mobile Money Charges: Bill Payment
+----------------------------------
+
+1. Problem summary
+------------------
+
+A mobile money agent needs a program that works out the charge for a bill payment. The customer chooses a biller category (water, power, TV or school fees) and enters the bill amount. The program adds a fixed fee for the category and a 1% handling charge. The combined fee is limited to a maximum of UGX 5,000, and the program prints a slip showing every step of the calculation and the total to pay.
+
+All money is in whole Uganda shillings, so every amount is stored as an int. Any input outside its valid range is rejected with a message that names the wrong input, and no slip is printed.
+
+2. Named constants
+------------------
+
+Every rate and limit is stored as a named constant
+
++-----------------+---------+-------------------------------------------+
+| Constant        | Value   | Meaning                                   |
++=================+=========+===========================================+
+| WATER_FEE       | 500     | Fixed fee for a water bill                |
+| POWER_FEE       | 500     | Fixed fee for a power bill                |
+| TV_FEE          | 800     | Fixed fee for a TV bill                   |
+| SCHOOL_FEES_FEE | 1000    | Fixed fee for school fees                 |
+| HANDLING_FEE    | 1       | Handling charge is 1% of the bill amount  |
+| MAX_FEE         | 5000    | Maximum fee that can be charged (the cap) |
+| MIN_BILL        | 1000    | Smallest valid bill amount                |
+| MAX_BILL        | 5000000 | Largest valid bill amount                 |
++-----------------+---------+-------------------------------------------+
+
+3. Inputs and validation
+------------------------
+
++-----+-------------------+-----------------------------------------------+
+| No. | Input             | Valid values                                  |
++=====+===================+===============================================+
+| 1   | Biller category   | 1 = water, 2 = power, 3 = TV, 4 = school fees |
+| 2   | Bill amount (UGX) | Whole number from 1,000 to 5,000,000          |
++-----+-------------------+-----------------------------------------------+
+
+4. Variables
+------------
+
++----------------+--------+------------------------------------------------------+
+| Variable       | Type   | Purpose                                              |
++================+========+======================================================+
+| category       | int    | Biller category code typed by the user (1 to 4)      |
+| billAmount     | int    | Bill amount typed by the user                        |
+| fixedFee       | int    | Fixed fee for the chosen category                    |
+| handlingCharge | int    | 1% of the bill amount                                |
+| feeBeforeCap   | int    | fixedFee + handlingCharge, before the cap is applied |
+| feeCharged     | int    | Fee actually charged, not more than MAX_FEE          |
+| totalToPay     | int    | billAmount + feeCharged                              |
+| categoryName   | string | Name of the category, printed on the slip            |
++----------------+--------+------------------------------------------------------+
+
