@@ -1,0 +1,14 @@
+CONTIBUTION FILE
+
+Name           Winnifred Akullu
+Reg. number:   VU-BIT-2607-3107-EVE
+Role:          Coder and tester
+What I produced:
+  - The source code for the constants and inputting biller category
+  - Tests for row 7
+  - Design decisions
+My main commits (short commit IDs):
+  b1d64e9  Add the source file
+  f126fcc  Add my tests for row 7
+  52e1a3a  Add the design decisions
+  
