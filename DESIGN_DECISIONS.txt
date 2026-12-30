@@ -1,0 +1,86 @@
+DECISIONS FILE
+
+Each decision lists the options we considered, what we chose, and why
+the choice fits the client's rules.
+
+
+DECISION 1: Data type for money
+  Alternatives considered:
+    a) double or float
+    b) long
+    c) int
+  Chosen: c) int
+  Reason:
+    The sheet says all money is in whole Uganda shillings, UGX has no
+    cents, and every amount must be stored in an int. The largest amount
+    possible is 5,000,000 + 5,000 = 5,005,000, which fits easily in an
+    int, so long is not needed. float or double could show values such
+    as 10600.000000 or produce rounding errors, which would not match
+    the expected output exactly.
+
+
+DECISION 2: How to calculate the 1% handling charge
+  Alternatives considered:
+    a) billAmount * 0.01            
+    b) billAmount / 100 * HANDLING_PERCENT
+    c) billAmount * HANDLING_PERCENT / 100
+  Chosen: c) billAmount * HANDLING_PERCENT / 100
+  Reason:
+    The sheet says to work out percentages as amount x percent / 100.
+    Option (a) brings in floating-point numbers, which the client's
+    int-only rule avoids. Option (b) divides first, so with integer
+    division the part below 100 is lost; for example, 1,050 / 100 gives
+    10, not 10.5. Multiplying first keeps every shilling until the final
+    division, and the sheet guarantees the result is a whole number.
+
+
+DECISION 3: Comparison used for the fee cap
+  Alternatives considered:
+    a) if (feeBeforeCap >= MAX_FEE)
+    b) if (feeBeforeCap > MAX_FEE)
+  Chosen: b) strictly greater than
+  Reason:
+    The rule is "fee charged = fixed fee + handling charge, but never
+    more than 5,000". A fee of exactly 5,000 is allowed and is "not
+    reduced". test rows 3 and 5, only 5,001 and above must be capped.
+    Both options give 5,000 at the boundary, but > states the
+    rule exactly as the client wrote it, so a reader can check the code
+    against the rule directly.
+
+
+DECISION 4: When to check each input
+  Alternatives considered:
+    a) Read both inputs first, then check them together
+    b) Check each input straight after it is read
+  Chosen: b) check each input straight after it is read
+  Reason:
+    The sheet allows either, as long as the message names the wrong
+    input and no slip is printed. Checking at once means the user is not
+    asked for a bill amount when the category is already wrong (test
+    row 8), and it is always clear which input caused the rejection.
+
+
+DECISION 5: Rejecting input that is not a number
+  Alternatives considered:
+    a) Assume the user always types a number
+    b) Check that scanf successfully read a number
+  Chosen: b) check the value returned by scanf
+  Reason:
+    The sheet says every input is a whole number and anything outside
+    the valid values is impossible input. If someone types "abc", scanf
+    reads nothing and the variable holds an unpredictable value, which
+    could produce a wrong slip. Checking that scanf returns 1 lets the
+    program reject it with a clear message instead.
+
+
+DECISION 6: How amounts appear on the slip
+  Alternatives considered:
+    a) Plain numbers, e.g. 1005000
+    b) Thousands separators, e.g. 1,005,000
+  Chosen: b) thousands separators, using a small printUGX function
+  Reason:
+    The sheet says every expected value must appear on the slip and
+    match exactly, and the expected output columns are written with
+    separators (10,600; 1,005,000). Showing amounts the same way makes
+    the slip easy to compare with the sheet and easier for the agent's
+    customers to read.
