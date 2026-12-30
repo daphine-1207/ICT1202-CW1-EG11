@@ -18,7 +18,7 @@ int main(void)
 {
     int category, billAmount;
     int fixedFee, handlingCharge, feeBeforeCap, feeCharged, totalToPay;
-    char nextChar;               
+    char nextChar;
     const char *categoryName;
     time_t now;
 
@@ -50,7 +50,7 @@ int main(void)
                "You entered %d. No slip or total is printed.\n", category);
         return 1;
     }
-    
+
 
     /* Input bill amount */
         printf("Enter bill amount (UGX, no commas): ");
@@ -69,4 +69,23 @@ int main(void)
                MIN_BILL, MAX_BILL, billAmount);
         return 1;
     }
-
+/* Calculating the fixed fee */
+    switch (category)
+    {
+        case 1:
+            fixedFee = WATER_FEE;
+            categoryName = "Water";
+            break;
+        case 2:
+            fixedFee = POWER_FEE;
+            categoryName = "Power";
+            break;
+        case 3:
+            fixedFee = TV_FEE;
+            categoryName = "TV";
+            break;s
+        default:
+            fixedFee = SCHOOL_FEE;
+            categoryName = "School fees";
+            break;
+    }
