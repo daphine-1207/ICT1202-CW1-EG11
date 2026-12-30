@@ -89,3 +89,18 @@ int main(void)
             categoryName = "School fees";
             break;
     }
+
+/* Calculting the handling charge */
+    handlingCharge = billAmount * HANDLING_PERCENT / 100;
+    feeBeforeCap = fixedFee + handlingCharge;
+
+    if (feeBeforeCap > MAX_FEE)
+    {
+        feeCharged = MAX_FEE;
+    }
+    else
+    {
+        feeCharged = feeBeforeCap;
+    }
+
+    totalToPay = billAmount + feeCharged;
