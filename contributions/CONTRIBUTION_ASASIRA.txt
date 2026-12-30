@@ -1,0 +1,14 @@
+Name: Asasira Esther Ababia
+Reg. number: VU-BAE-2607-2795-EVE 
+Role: Flowchart designer & tester
+What I produced:
+ - The flowchart (design/Mobile_Money_Charges_flowchart.pdf)
+ My main commits (short commit IDs):
+ 50c4fac Add flowchart for Version E
+ e0d5257 Add test file for row9 list
+
+
+
+
+
+
