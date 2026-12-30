@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <time.h>
 
-#define BUSINESS_NAME "Mobile Money Agent"
 
 /* Defining Constants */
 #define WATER_FEE        500
@@ -69,6 +68,7 @@ int main(void)
                MIN_BILL, MAX_BILL, billAmount);
         return 1;
     }
+    
 /* Calculating the fixed fee */
     switch (category)
     {
@@ -83,7 +83,7 @@ int main(void)
         case 3:
             fixedFee = TV_FEE;
             categoryName = "TV";
-            break;s
+            break;
         default:
             fixedFee = SCHOOL_FEE;
             categoryName = "School fees";
@@ -104,3 +104,28 @@ int main(void)
     }
 
     totalToPay = billAmount + feeCharged;
+
+    /* Printing the Receipt */
+    now = time(NULL);
+
+    printf("\n=========================================\n");
+    printf("              PAYMENT SLIP\n");
+    printf("Receipt number     : EG11-%ld\n", (long)now);
+    printf("Date and time      : %s", ctime(&now));
+    printf("-----------------------------------------\n");
+    printf("Biller category    : %15s\n", categoryName);
+    printf("Bill amount        : UGX %11d\n", billAmount);
+    printf("Fixed fee          : UGX %11d\n", fixedFee);
+    printf("Handling charge 1%% : UGX %11d\n", handlingCharge);
+    printf("Fee before cap     : UGX %11d\n", feeBeforeCap);
+    printf("Fee charged        : UGX %11d\n", feeCharged);
+    printf("-----------------------------------------\n");
+    printf("TOTAL TO PAY       : UGX %11d\n", totalToPay);
+    printf("=========================================\n");
+
+
+
+    printf("THANK YOU! \n");
+
+    return 0;
+}
