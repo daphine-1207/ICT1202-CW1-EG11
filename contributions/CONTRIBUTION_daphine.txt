@@ -1,0 +1,15 @@
+CONTRIBUTION FILE
+
+Name: Daphine Nambafu
+Reg. number:  VU-BIT-2607-1435-EVE
+Role:         Group leader, Coder, & Tester.
+What I produced:
+  - Created the repository, invited the members, kept the plan
+    on time, tagged the final commit, built the final ZIP and
+    shared it with every member
+  - The source code for the customer receipt
+My main commits (short commit IDs):
+  3353e03  Initial Commit
+  33456ac  Create folders and file
+  62c90ac Add print receipt functionality
+  dacc7bc Add test file for row - row5.png
