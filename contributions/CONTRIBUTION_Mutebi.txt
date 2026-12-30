@@ -1,0 +1,13 @@
+CONTRIBUTION STATEMENT
+
+Name:           Mutebi Timothy
+Reg. number:    VU-BIT-2607-2423-EVE
+Role:           Problem analyst, coder and tester
+What I produced:
+  -IPO Table and list of rules for version E
+  -The source code for the constants and inputting bill amount
+My main commits (short commit IDs):
+  5d9daa3  Add IPO Table
+  e793243  Add biller Amount on Source Code
+  f98b418  Add test row3
+
