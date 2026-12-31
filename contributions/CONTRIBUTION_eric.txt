@@ -1,0 +1,13 @@
+
+
+CONTRIBUTION FILE
+
+Name: Eric Ntambazi
+Reg number: VU-BSF-2607-3660-EVE
+Group: E-G11
+Role: Tester and pseudocode writer
+
+Contribution:
+- Wrote pseudocode for Case 11 Version E
+- Tested the Mobile Money Bill Payment slip
+- Tested fee calculation and cap of 5000
