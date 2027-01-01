@@ -1,0 +1,12 @@
+CONTRIBUTION FILE
+
+Name: OKITE EMMANUEL
+Reg. number: VU-BIT-2607-3918-EVE
+Role: Pseudocode Developer
+
+What I produced:
+  - Developed and completed the pseudocode
+  - Defined the logical steps of the program
+
+My main commits (short commit IDs):
+  edefb85  Completed the pseudocode
