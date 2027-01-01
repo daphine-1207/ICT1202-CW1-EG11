@@ -1,0 +1,10 @@
+CONTIBUTION FILE
+
+Name MARTIN TUMWINE
+Reg. number:VU-BIT-
+Role: tester and proof capture
+What I produced:
+  - screenshots for all five runtimes
+  - testing strategy where i tried various categories of amounts
+My main commits (short commit IDs):
+ cw1-final Commit ID: 29b91dab66f99ac824bca46a9b8463ac227734cc
