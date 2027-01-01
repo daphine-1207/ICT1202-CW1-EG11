@@ -1,0 +1,8 @@
+Name: MUKISA GODFREY
+Reg. number: VU-BCS-2607-5456-EVE
+Role: Pseudocode writer, coder and tester
+What I produced:
+-Pseudocode (design/pseudocode.txt)
+My main commits (short commit IDs):
+6a7c3d8 add code for version E
+d2f2a26 add test file for row6
